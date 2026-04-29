@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<h1>Call #{{ call.id }} — {{ call.outcome }}</h1>
+<div class="card">
+  <p><b>Summary:</b> {{ call.summary }}</p>
+  <p><b>Language:</b> {{ call.language }} · <b>Duration:</b> {{ "%.0fs"|format(call.duration_s or 0) }}</p>
+</div>
+<div class="card">
+{% for t in turns %}
+  <div style="margin-bottom:14px">
+    <div><span class="pill">{{t.role}}</span> <span class="pill">{{t.state}}</span> {% if t.intent %}<span class="pill">{{t.intent}}</span>{% endif %}</div>
+    <div style="margin:6px 0">{{t.text}}</div>
+    {% if t.role == 'assistant' %}
+    <form method="post" action="/admin/calls/{{call.id}}/edit/{{t.id}}">
+      <textarea name="edited_text" rows="2" cols="80" placeholder="supervisor-edited ideal reply for LoRA training">{{t.edited_text}}</textarea>
+      <br><button type="submit">Save edit</button>
+    </form>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

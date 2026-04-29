@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Calls</h1>
+<div class="card">
+<table>
+  <tr><th>id</th><th>started</th><th>dur</th><th>lang</th><th>outcome</th><th>summary</th></tr>
+  {% for it in items %}
+  <tr>
+    <td><a href="/admin/calls/{{it.id}}">#{{it.id}}</a></td>
+    <td>{{it.started}}</td>
+    <td>{{"%.0fs"|format(it.duration or 0)}}</td>
+    <td>{{it.language}}</td>
+    <td><span class="pill">{{it.outcome}}</span></td>
+    <td>{{it.summary}}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

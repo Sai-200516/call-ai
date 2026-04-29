@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Knowledge base</h1>
+<div class="card">
+  <p>Currently indexed chunks: <b>{{ count }}</b></p>
+  <form method="post" enctype="multipart/form-data" action="/admin/kb/upload">
+    <p><input type="file" name="file" required accept=".pdf,.docx,.md,.txt,.csv,.html,.htm"/></p>
+    <p><label>language (e.g. en, hi) <input name="language" placeholder="" /></label></p>
+    <p><label>tags (comma-sep) <input name="tags" placeholder="product,pricing"/></label></p>
+    <button type="submit">Ingest</button>
+  </form>
+</div>
+{% endblock %}

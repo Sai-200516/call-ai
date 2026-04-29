@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h1>Few-shot examples</h1>
+<div class="card">
+  <form method="post" action="/admin/examples">
+    <p><label>state
+      <select name="state">{% for s in states %}<option value="{{s}}">{{s}}</option>{% endfor %}</select>
+    </label></p>
+    <p><label>customer says<br><textarea name="customer_says" rows="2" cols="80" required></textarea></label></p>
+    <p><label>ideal reply<br><textarea name="ideal_reply" rows="3" cols="80" required></textarea></label></p>
+    <p><label>why (optional)<br><textarea name="why" rows="1" cols="80"></textarea></label></p>
+    <button type="submit">Add example</button>
+  </form>
+</div>
+<div class="card">
+<table>
+  <tr><th>state</th><th>customer</th><th>ideal reply</th><th>w</th></tr>
+  {% for it in items %}
+  <tr><td><span class="pill">{{it.state}}</span></td><td>{{it.q}}</td><td>{{it.a}}</td><td>{{"%.2f"|format(it.w)}}</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

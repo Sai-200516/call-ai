@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Analytics</h1>
+<div class="card">
+  <h2>Outcomes</h2>
+  <table><tr><th>outcome</th><th>count</th></tr>
+  {% for k, v in outcomes.items() %}<tr><td>{{k}}</td><td>{{v}}</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>A/B variants</h2>
+  <table><tr><th>slot</th><th>idx</th><th>wins</th><th>losses</th><th>win-rate</th></tr>
+  {% for v in variants %}<tr>
+    <td>{{v.slot}}</td><td>{{v.idx}}</td><td>{{v.wins}}</td><td>{{v.losses}}</td>
+    <td>{{"%.1f%%"|format(v.rate*100)}}</td>
+  </tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}
